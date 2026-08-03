@@ -1,0 +1,1046 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #CDE2EE;
+  color: #222;
+  min-height: 100vh;
+
+}
+
+.navbar {
+  background-color: #CDE2EE;
+  display: flex;
+  align-items: center;
+  padding: 14px 24px;
+  gap: 16px;
+  border-bottom: 1px solid rgb(195, 195, 195);
+}
+
+.back {
+  font-size: 13px;
+  color: #565656;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.nav-right {
+  display: flex;
+  gap: 16px;
+  margin-left: auto;
+  align-items: center;
+}
+
+.nav-href {
+  font-size: 13px;
+  color: #7c3aed;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.search-wrap {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #565656;
+  border-radius: 999px;
+  padding: 8px 18px;
+  gap: 8px;
+  width: 280px;
+
+}
+
+.search-wrap input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  width: 100%;
+  color: #565656;
+}
+
+.search-icon {
+  font-size: 16px;
+  color: #565656;
+}
+
+.notif-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.topbar-notif {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #CDE2EE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: solid 1px #565656;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.topbar-notif:hover {
+  background: #97C4E0;
+}
+
+.notif-panel {
+  display: none;
+  position: absolute;
+  top: 55px;
+  right: 0;
+  width: 340px;
+  background: #fff;
+  border: 1px solid #E4E6EB;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.notif-panel.open {
+  display: block;
+}
+
+.notif-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid #E4E6EB;
+}
+
+.notif-header h3 {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.notif-mark-read {
+  font-size: 13px;
+  color: #1877F2;
+  cursor: pointer;
+}
+
+.notif-tabs {
+  display: flex;
+  gap: 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #E4E6EB;
+}
+
+.notif-tab {
+  font-size: 13px;
+  color: #65676B;
+  padding-bottom: 6px;
+  cursor: pointer;
+}
+
+.notif-tab.active {
+  color: #222;
+  font-weight: 500;
+  border-bottom: 2px solid #222;
+}
+
+.notif-list {
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.notif-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 24px;
+  color: #65676B;
+}
+
+.notif-empty p {
+  font-size: 14px;
+  font-weight: 500;
+  color: #444;
+  margin: 0 0 4px;
+}
+
+.notif-empty span {
+  font-size: 12px;
+  color: #999;
+}
+
+.notif-icon {
+  width: 18px;
+  height: 18px;
+  color: #565656;
+}
+
+.notif-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #E05555;
+  border: 1.5px solid #E4E6EB;
+}
+
+.notif-icon {
+  width: 18px;
+  height: 18px;
+  color: #565656;
+}
+
+.notif-dot {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #E05555;
+  border: 1.5px solid #E4E6EB;
+}
+
+.content {
+  padding: 16px;
+  min-height: 100vh;
+}
+
+.gauges {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.gauge-card {
+  background: #E4EDF2;
+  border-radius: 10px;
+  padding: 22px 16px 18px;
+  text-align: center;
+  border: 1px solid #ddd;
+}
+
+.gauge-card.main {
+  background: #E4EDF2;
+  border: 1px solid #ddd;
+}
+
+.gauge-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+}
+
+.product-card {
+  background: #E4EDF2;
+  border-radius: 8px;
+  padding: 10px 8px;
+  border: 1px solid #ddd;
+}
+
+.product-name {
+  font-size: 11px;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.product-img {
+  background: #CDE2EE;
+  border-radius: 6px;
+  height: 68px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.prog-wrap {
+  position: relative;
+  height: 18px;
+  background: #cfdce3;
+  border-radius: 20px;
+  border: 1px solid #ddd;
+  overflow: visible;
+}
+
+.prog-fill {
+  height: 100%;
+  border-radius: 20px;
+}
+
+.prog-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #565656;
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.prog-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #d6d6d6;
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .15);
+}
+
+.product-amount {
+  font-size: 10px;
+  color: #777;
+  margin-top: 6px;
+  text-align: center;
+}
+
+#storage-empty {
+  display: none;
+  background: #92D2F9;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 40px 20px;
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+}
+
+.nav-text {
+  font-size: 13px;
+  color: #888;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+}
+
+.product-card {
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+}
+
+/* ---- Product detail popup ---- */
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-card {
+  background: #AFDAF4;
+  border-radius: 14px;
+  width: 320px;
+  padding: 26px 28px 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.modal-name {
+  font-size: 22px;
+  color: #222;
+  margin-bottom: 18px;
+}
+
+.modal-img {
+  background: #D9D9D9;
+  border-radius: 8px;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  text-align: center;
+  color: #444;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.modal-img:hover {
+  background: #cfcfcf;
+}
+
+.modal-img img#modal-img-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.modal-img-hint {
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  right: 0;
+  font-size: 10px;
+  color: #666;
+  pointer-events: none;
+}
+
+.modal-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.modal-prog-wrap {
+  flex: 1;
+  height: 16px;
+  background: #d9d9d9;
+  border: none;
+}
+
+.modal-prog-wrap .prog-fill {
+  background: #f5f542;
+}
+
+.modal-pct {
+  font-size: 18px;
+  color: #222;
+  white-space: nowrap;
+}
+
+.modal-stats {
+  margin-bottom: 26px;
+}
+
+.modal-stat-row {
+  display: flex;
+  align-items: baseline;
+  gap: 60px;
+  margin-bottom: 4px;
+}
+
+.modal-fraction,
+.modal-stat-value {
+  font-size: 16px;
+  color: #222;
+  min-width: 90px;
+  white-space: nowrap;
+}
+
+.modal-rate,
+.modal-stat-label {
+  font-size: 16px;
+  color: #333;
+  width: 90px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 14px;
+}
+
+.modal-btn {
+  flex: 1;
+  background: #D9D9D9;
+  border: none;
+  border-radius: 50px;
+  padding: 6px 4px;
+  font-size: 15px;
+  color: #222;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.modal-btn-icon {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.modal-btn:hover {
+  background: #cfcfcf;
+}
+
+/* ==========================================================================
+   PREMIUM DARK MODE ENGINE
+   ========================================================================== */
+body.dark-mode {
+  background: #0b0f19;
+  /* Sleek, midnight slate */
+  color: #f1f5f9;
+  /* Smooth off-white */
+}
+
+/* Layout Elements */
+body.dark-mode .topbar,
+body.dark-mode .navbar {
+  background: #111827;
+  border-bottom: 1px solid #1f2937;
+}
+
+body.dark-mode .sidebar,
+body.dark-mode .empty-sidebar {
+  background: #111c30;
+}
+
+/* Elevated Containers & Cards */
+body.dark-mode .settings-card,
+body.dark-mode .card,
+body.dark-mode .product-card,
+body.dark-mode .gauge-card,
+body.dark-mode .notif-panel,
+body.dark-mode .product-modal,
+body.dark-mode .modal-card,
+body.dark-mode .search-bar {
+  background: #151f32;
+  color: #f1f5f9;
+  border: 1px solid #24324d;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+}
+
+/* Dropdowns, Modals & Inputs */
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode .pm-input,
+body.dark-mode .setting-input,
+body.dark-mode .setting-select {
+  background: #1e293b;
+  color: #ffffff;
+  border: 1px solid #334155;
+}
+
+body.dark-mode input::placeholder {
+  color: #64748b;
+}
+
+body.dark-mode .search-wrap {
+  border: 1.5px solid #334155;
+  background: #111827;
+}
+
+/* UI Interactive Elements & Typography Fixes */
+body.dark-mode .back,
+body.dark-mode .nav-text,
+body.dark-mode .cat-item,
+body.dark-mode .setting-label,
+body.dark-mode .pm-label,
+body.dark-mode .search-icon,
+body.dark-mode .topbar-notif i,
+body.dark-mode .add-label,
+body.dark-mode .empty-add-label {
+  color: #94a3b8;
+  /* Muted gray for labels */
+}
+
+body.dark-mode .cat-title {
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+body.dark-mode .topbar-notif {
+  background: #151f32;
+  border-color: #24324d;
+}
+
+body.dark-mode .topbar-notif:hover {
+  background: #1e293b;
+}
+
+/* Progress Bars & Avatars */
+body.dark-mode .prog-wrap,
+body.dark-mode .modal-prog-wrap,
+body.dark-mode .card-img,
+body.dark-mode .empty-card-img,
+body.dark-mode .pm-photo-box {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+body.dark-mode .prog-label,
+body.dark-mode .product-name {
+  color: #e2e8f0;
+}
+
+body.dark-mode .notif-tab {
+  color: #64748b;
+}
+
+body.dark-mode .notif-tab.active {
+  color: #38bdf8;
+  border-bottom-color: #38bdf8;
+}
+
+body.dark-mode .notif-item:hover {
+  background: #1e293b;
+}
+
+body.dark-mode .notif-avatar {
+  background: #334155;
+  color: #f1f5f9;
+}
+
+/* Form Buttons */
+body.dark-mode .pm-submit,
+body.dark-mode .setting-btn,
+body.dark-mode .pm-small-btn {
+  background: #38bdf8;
+  color: #0f172a;
+  border: none;
+}
+
+body.dark-mode .pm-submit:hover,
+body.dark-mode .setting-btn:hover {
+  background: #7dd3fc;
+}
+
+body.dark-mode .pm-cancel,
+body.dark-mode .modal-btn {
+  background: #334155;
+  color: #f1f5f9;
+}
+
+body.dark-mode .pm-cancel:hover,
+body.dark-mode .modal-btn:hover {
+  background: #475569;
+}
+
+body.dark-mode .setting-row {
+  border-color: #24324d;
+}
+
+body.dark-mode .setting-desc {
+  color: #64748b;
+}
+
+/* Elegant Dynamic Themes for Menu Blocks (`home.css`) */
+body.dark-mode .card-category {
+  background: #2e1a47;
+  border: 1px solid #4c2875;
+}
+
+body.dark-mode .card-category .icon-wrap {
+  background: #4c2875;
+}
+
+body.dark-mode .card-category .label,
+body.dark-mode .card-category .arrows i {
+  color: #e9d5ff;
+}
+
+body.dark-mode .card-category .sublabel {
+  color: #a78bfa;
+}
+
+body.dark-mode .card-storage {
+  background: #3a2a00;
+  border: 1px solid #5c4300;
+}
+
+body.dark-mode .card-storage .icon-wrap {
+  background: #5c4300;
+}
+
+body.dark-mode .card-storage .label,
+body.dark-mode .card-storage .arrows i {
+  color: #fef08a;
+}
+
+body.dark-mode .card-storage .sublabel {
+  color: #facc15;
+}
+
+body.dark-mode .card-user {
+  background: #0c2d4a;
+  border: 1px solid #144975;
+}
+
+body.dark-mode .card-user .icon-wrap {
+  background: #144975;
+}
+
+body.dark-mode .card-user .label,
+body.dark-mode .card-user .arrows i {
+  color: #e0f2fe;
+}
+
+body.dark-mode .card-recommendation {
+  background: #4c1226;
+  border: 1px solid #741b3a;
+}
+
+body.dark-mode .card-recommendation .icon-wrap {
+  background: #741b3a;
+}
+
+body.dark-mode .card-recommendation .label,
+body.dark-mode .card-recommendation .arrows i {
+  color: #ffe4e6;
+}
+
+body.dark-mode .card-recommendation .sublabel {
+  color: #fda4af;
+}
+
+/* ==========================================================================
+   CRITICAL TEXT VISIBILITY PATCH
+   ========================================================================== */
+body.dark-mode .sidebar h3,
+body.dark-mode .empty-sidebar h3,
+body.dark-mode .cat-title,
+body.dark-mode .section-title,
+body.dark-mode .card-name,
+body.dark-mode .product-name {
+  color: #ffffff !important;
+  /* Crisp, sharp white text */
+  font-weight: 700 !important;
+  /* Extra punchy weight */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  /* Subtle shadow so it stands out */
+}
+
+/* Category items under the titles */
+body.dark-mode .cat-item {
+  color: #cbd5e1 !important;
+  /* Bright silver for clear readability */
+  font-weight: 500 !important;
+}
+
+/* Make sure the category border line doesn't swallow the title */
+body.dark-mode .cat-title {
+  border-bottom: 2px solid #475569 !important;
+  /* Steel gray underline */
+}
+
+/* ==========================================================================
+   GAUGE CARD & STORAGE SCREEN TEXT PATCH
+   ========================================================================== */
+body.dark-mode .gauge-title {
+  color: #ffffff !important;
+  /* Crisp, pure white text so titles stand out */
+  font-weight: 700 !important;
+  /* Punchy weight for dashboard headers */
+}
+
+body.dark-mode .product-amount {
+  color: #94a3b8 !important;
+  /* Bright silver-gray for fraction details (e.g., "12 / 50") */
+}
+
+/* Bonus: Fix the inner metrics inside the interactive storage pop-up modal */
+body.dark-mode .modal-name,
+body.dark-mode .modal-pct,
+body.dark-mode .modal-fraction,
+body.dark-mode .modal-stat-value {
+  color: #ffffff !important;
+  /* Makes item names and capacity text pop out beautifully */
+}
+
+body.dark-mode .modal-rate,
+body.dark-mode .modal-stat-label {
+  color: #cbd5e1 !important;
+  /* Clean silver for secondary technical labels */
+}
+
+/* ==========================================================================
+   GAUGE PERCENTAGE & PROGRESS LABEL PATCH
+   ========================================================================== */
+body.dark-mode .prog-label {
+  color: #0f172a !important;
+  /* Deep dark color for great contrast inside the bright progress fill */
+  font-weight: 800 !important;
+  /* Extra bold to ensure numbers are instantly readable */
+}
+
+body.dark-mode .modal-pct {
+  color: #38bdf8 !important;
+  /* Gives the modal percentage a premium glowing blue color */
+  font-weight: 700 !important;
+}
+
+/* Enhancing the Progress Fill Track for Dark Mode */
+body.dark-mode .prog-fill,
+body.dark-mode .modal-prog-wrap .prog-fill {
+  background: #267a9e !important;
+  /* Changes the progress bar fill from light yellow to a vibrant neon blue */
+}
+
+body.dark-mode .prog-wrap {
+  background: #1e293b !important;
+  /* Darker track background so the percentage fill stands out sharply */
+  border-color: #334155 !important;
+}
+
+body.dark-mode .prog-dot {
+  background: #ffffff !important;
+  /* Crisp white indicator handle at the end of the progress bar */
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+  /* Adds a premium subtle glow effect to the slider handle */
+}
+
+/* ==========================================================================
+   NOTIFICATION LIST CLARITY PATCH
+   ========================================================================== */
+body.dark-mode .notif-header h3 {
+  color: #ffffff !important;
+  /* Crisp white for the panel header title */
+}
+
+body.dark-mode .notif-mark-read {
+  color: #38bdf8 !important;
+  /* Bright neon blue for the interactive "Mark as read" button */
+  font-weight: 500 !important;
+}
+
+body.dark-mode .notif-body p {
+  color: #e2e8f0 !important;
+  /* High-contrast soft white for the main notification text message */
+}
+
+body.dark-mode .notif-time {
+  color: #94a3b8 !important;
+  /* Clean slate-silver for the timestamps (e.g., "5m ago") */
+}
+
+/* Status Avatars (Warnings and OK states) */
+body.dark-mode .notif-avatar {
+  background: #334155 !important;
+  /* Dark slate circle for standard item avatars */
+  color: #ffffff !important;
+  /* Clear white text initials */
+}
+
+body.dark-mode .notif-avatar.warn {
+  background: #452b00 !important;
+  /* Rich deep amber container for warning indicators */
+  color: #fbbf24 !important;
+  /* Vibrant yellow warning text/icons */
+}
+
+body.dark-mode .notif-avatar.ok {
+  background: #064e3b !important;
+  /* Rich deep emerald container for success states */
+  color: #34d399 !important;
+  /* Vibrant mint-green confirmation text/icons */
+}
+
+/* Border lines separating notification items */
+body.dark-mode .notif-header,
+body.dark-mode .notif-tabs,
+body.dark-mode .notif-item {
+  border-bottom: 1px solid #24324d !important;
+  /* Replaces harsh light lines with crisp dark dividers */
+}
+
+/* Empty State Notifications */
+body.dark-mode .notif-empty i,
+body.dark-mode .notif-empty p {
+  color: #e2e8f0 !important;
+  /* Brightens text and icons if there are zero notifications */
+}
+
+body.dark-mode .notif-empty span {
+  color: #94a3b8 !important;
+  /* Silver-gray sub-text for empty panel messages */
+}
+
+/* Light mode standard baseline (When .dark-mode is turned OFF) */
+body:not(.dark-mode) .gauge-percentage-text {
+  fill: #222222 !important;
+  /* Perfect visibility during the day */
+}
+
+body:not(.dark-mode) {
+  --gauge-track: #e0e0e0;
+  --gauge-accent: #a8a07a;
+}
+
+/* Premium Dark Mode baseline shifts */
+body.dark-mode .gauge-percentage-text {
+  fill: #ffffff !important;
+  /* Striking look at night over dark panels */
+}
+
+body.dark-mode {
+  --gauge-track: #1e293b;
+  --gauge-accent: #38bdf8;
+}
+
+/* ==========================================================================
+   PROGRESS BAR ALIGNMENT FIX (Add to storage.css)
+   ========================================================================== */
+
+/* 1. LIGHT MODE TRACK (When dark mode is turned OFF) */
+body:not(.dark-mode) .prog-wrap {
+  position: relative;
+  background: #dcdcdc !important;
+  /* Forces the empty bar background to look GREY instead of blue */
+  border: 1px solid #c8c8c8 !important;
+  height: 16px;
+  border-radius: 999px;
+}
+
+/* 2. DARK MODE TRACK (When dark mode is turned ON) */
+body.dark-mode .prog-wrap {
+  position: relative;
+  background: #1e293b !important;
+  /* Premium dark well grey background */
+  border: 1px solid #334155 !important;
+  height: 16px;
+  border-radius: 999px;
+}
+
+/* 3. THE FILL AREA (Applies to both dark and light modes) */
+.prog-fill {
+  position: relative;
+  /* CRITICAL: Allows the inner dot to anchor to the moving edge */
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.3s ease;
+  /* Makes the fill shift smoothly */
+}
+
+/* 4. THE HANDLE DOT (Pins itself to the moving percentage edge) */
+.prog-dot {
+  position: absolute !important;
+  right: -7px !important;
+  /* Centers the circle directly on the split point */
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 14px !important;
+  height: 14px !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  /* Clean white dot slider handle */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+  z-index: 2;
+}
+
+/* 5. THE PERCENTAGE NUMERICAL LABEL */
+.prog-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 11px;
+  font-weight: 800;
+  pointer-events: none;
+  z-index: 3;
+}
+
+body:not(.dark-mode) .prog-label {
+  color: #222222 !important;
+  /* Highly readable dark numbers inside the progress bar fill */
+}
+
+body.dark-mode .prog-label {
+  color: #0f172a !important;
+  /* Clean dark numbers over premium neon layouts */
+}
+
+/* ==========================================================================
+   NOTIFICATION DROPDOWN FIX (Add to bottom of storage.css & user_setting.css)
+   ========================================================================== */
+.notif-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid #F2F3F5;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.notif-item:hover {
+  background: #F2F3F5;
+}
+
+.notif-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #E4E6EB;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  font-size: 13px;
+  color: #444;
+}
+
+.notif-avatar.warn {
+  background: #FFF4E5;
+  color: #B36B00;
+}
+
+.notif-avatar.ok {
+  background: #E6F4EA;
+  color: #1E7B34;
+}
+
+.notif-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.notif-body p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #222;
+  word-break: break-word;
+}
+
+.notif-time {
+  font-size: 11px;
+  color: #888;
+  margin-top: 2px;
+}
+
+.notif-unread-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1877F2;
+  flex-shrink: 0;
+  margin-top: 6px;
+}

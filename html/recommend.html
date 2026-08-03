@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recommend Items</title>
+  <link rel="stylesheet" href="/css/recommend.css">
+  <script src="/js/notification.js" type="module"></script>
+  <script src="/js/theme.js" defer></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+
+<body>
+
+  <div class="topbar">
+    <a class="back" href="home.html">◀ Home</a>
+    <div class="topbar-right">
+      <div class="nav">
+        <a class="nav-text" href="category.html">category</a>
+        <a class="nav-text" href="storage.html">storage</a>
+        <a class="nav-text" href="user_setting.html">user setting</a>
+        <a class="nav-text" href="recommend.html">recommend</a>
+      </div>
+      <div class="topbar-right">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Search" />
+        </div>
+
+        <div class="notif-wrap">
+          <div class="topbar-notif" id="topbar-notif">
+            <svg class="notif-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 6.5-2.5 8-2.5 8h17s-2.5-1.5-2.5-8" />
+              <path d="M13.5 21a1.8 1.8 0 0 1-3 0" />
+            </svg>
+            <span class="notif-dot" id="notif-bell-dot"></span>
+          </div>
+
+          <div class="notif-panel" id="notif-panel">
+            <div class="notif-header">
+              <h3>Notifications</h3>
+              <span class="notif-mark-read">Mark all as read</span>
+            </div>
+            <div class="notif-tabs">
+              <span class="notif-tab active">All</span>
+              <span class="notif-tab">Unread</span>
+            </div>
+            <div class="notif-list" id="notif-list">
+              <div class="notif-empty">
+                <i class="ti ti-bell-off"></i>
+                <p>No notifications yet</p>
+                <span>You'll see updates about your storage and categories here</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="recommend-container">
+    <!-- Look for this section inside recommend.html and add id="featured-banner-link" -->
+    <a href="#" class="featured-banner" id="featured-banner-link" target="_blank" style="text-decoration: none;">
+      <div class="banner-content" id="banner-content-target">
+        <i class="ti ti-sparkles"></i>
+        <h3 id="banner-title-text">Today's Special Deals</h3>
+      </div>
+    </a>
+
+    <div class="product-squares-row" id="product-squares-row">
+    </div>
+  </div>
+
+  <script src="recommend.js"></script>
+</body>
+
+</html>

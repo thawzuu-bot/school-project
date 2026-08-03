@@ -1,0 +1,866 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #CDE2EE;
+  color: #222;
+  min-height: 100vh;
+}
+
+/* =========================
+   TOPBAR
+========================= */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  border-bottom: 1px solid rgb(195, 195, 195);
+}
+
+.back {
+  font-size: 13px;
+  color: #565656;
+  text-decoration: none;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-text {
+  font-size: 13px;
+  color: #565656;
+  text-decoration: none;
+}
+
+.nav-text.active {
+  font-weight: 700;
+  border-bottom: 2px solid #565656;
+  padding-bottom: 2px;
+}
+
+.search-wrap {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #565656;
+  border-radius: 999px;
+  padding: 8px 18px;
+  gap: 8px;
+  width: 280px;
+  background: transparent;
+}
+
+.search-wrap input {
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #565656;
+  width: 100%;
+  background: transparent;
+}
+
+.search-icon {
+  font-size: 16px;
+  color: #565656;
+}
+
+/* =========================
+   NOTIFICATION
+========================= */
+.notif-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.topbar-notif {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #CDE2EE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: solid 1px #565656;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.topbar-notif:hover {
+  background: #97C4E0;
+}
+
+.notif-icon {
+  width: 18px;
+  height: 18px;
+  color: #565656;
+}
+
+.notif-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #E05555;
+  border: 1.5px solid #E4E6EB;
+}
+
+.notif-panel {
+  display: none;
+  position: absolute;
+  top: 55px;
+  right: 0;
+  width: 340px;
+  background: #fff;
+  border: 1px solid #E4E6EB;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.notif-panel.open {
+  display: block;
+}
+
+.notif-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid #E4E6EB;
+}
+
+.notif-header h3 {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.notif-mark-read {
+  font-size: 13px;
+  color: #1877F2;
+  cursor: pointer;
+}
+
+.notif-tabs {
+  display: flex;
+  gap: 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #E4E6EB;
+}
+
+.notif-tab {
+  font-size: 13px;
+  color: #65676B;
+  padding-bottom: 6px;
+  cursor: pointer;
+}
+
+.notif-tab.active {
+  color: #222;
+  font-weight: 500;
+  border-bottom: 2px solid #222;
+}
+
+.notif-list {
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.notif-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 24px;
+  color: #65676B;
+}
+
+.notif-empty p {
+  font-size: 14px;
+  font-weight: 500;
+  color: #444;
+  margin-bottom: 4px;
+}
+
+.notif-empty span {
+  font-size: 12px;
+  color: #999;
+}
+
+/* =========================
+   SETTINGS PAGE
+========================= */
+.settings-page {
+  max-width: 980px;
+  margin: 28px auto;
+  padding: 0 20px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.settings-card {
+  background: #E4EDF2;
+  border-radius: 14px;
+  padding: 24px;
+  border: 1px solid #d7dfe4;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.section-title {
+  font-size: 20px;
+  color: #222;
+  margin-bottom: 18px;
+}
+
+/* Profile */
+.profile-row {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+}
+
+.avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #A8DAF9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  border: 1px solid #565656;
+  flex-shrink: 0;
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.profile-actions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Form */
+.setting-label {
+  display: block;
+  font-size: 13px;
+  color: #565656;
+  margin-bottom: 6px;
+  margin-top: 14px;
+}
+
+.setting-label:first-child {
+  margin-top: 0;
+}
+
+.setting-input,
+.setting-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #565656;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #fff;
+  color: #222;
+  outline: none;
+}
+
+.setting-block {
+  margin-bottom: 18px;
+}
+
+/* Rows with toggle */
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid #d4dbe0;
+}
+
+.setting-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.setting-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 4px;
+}
+
+.setting-desc {
+  font-size: 13px;
+  color: #666;
+}
+
+/* Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 52px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #c9d3da;
+  border-radius: 999px;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  left: 3px;
+  top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.2s;
+}
+
+.switch input:checked+.slider {
+  background: #7fc6f1;
+}
+
+.switch input:checked+.slider::before {
+  transform: translateX(24px);
+}
+
+/* Buttons */
+.setting-btn {
+  background: #A8DAF9;
+  border: 1px solid #565656;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 14px;
+  color: #222;
+  cursor: pointer;
+}
+
+.setting-btn:hover {
+  background: #97C4E0;
+}
+
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logout-btn {
+  background: #f3c8c8;
+}
+
+.logout-btn:hover {
+  background: #e8b4b4;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .topbar-right {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .search-wrap {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .profile-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .profile-info {
+    width: 100%;
+  }
+
+  .profile-actions {
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   PREMIUM DARK MODE ENGINE
+   ========================================================================== */
+body.dark-mode {
+  background: #0b0f19;
+  /* Sleek, midnight slate */
+  color: #f1f5f9;
+  /* Smooth off-white */
+}
+
+/* Layout Elements */
+body.dark-mode .topbar,
+body.dark-mode .navbar {
+  background: #111827;
+  border-bottom: 1px solid #1f2937;
+}
+
+body.dark-mode .sidebar,
+body.dark-mode .empty-sidebar {
+  background: #111c30;
+}
+
+/* Elevated Containers & Cards */
+body.dark-mode .settings-card,
+body.dark-mode .card,
+body.dark-mode .product-card,
+body.dark-mode .gauge-card,
+body.dark-mode .notif-panel,
+body.dark-mode .product-modal,
+body.dark-mode .modal-card,
+body.dark-mode .search-bar {
+  background: #151f32;
+  color: #f1f5f9;
+  border: 1px solid #24324d;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+}
+
+/* Dropdowns, Modals & Inputs */
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode .pm-input,
+body.dark-mode .setting-input,
+body.dark-mode .setting-select {
+  background: #1e293b;
+  color: #ffffff;
+  border: 1px solid #334155;
+}
+
+body.dark-mode input::placeholder {
+  color: #64748b;
+}
+
+body.dark-mode .search-wrap {
+  border: 1.5px solid #334155;
+  background: #111827;
+}
+
+/* UI Interactive Elements & Typography Fixes */
+body.dark-mode .back,
+body.dark-mode .nav-text,
+body.dark-mode .cat-item,
+body.dark-mode .setting-label,
+body.dark-mode .pm-label,
+body.dark-mode .search-icon,
+body.dark-mode .topbar-notif i,
+body.dark-mode .add-label,
+body.dark-mode .empty-add-label {
+  color: #94a3b8;
+  /* Muted gray for labels */
+}
+
+body.dark-mode .cat-title {
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+body.dark-mode .topbar-notif {
+  background: #151f32;
+  border-color: #24324d;
+}
+
+body.dark-mode .topbar-notif:hover {
+  background: #1e293b;
+}
+
+/* Progress Bars & Avatars */
+body.dark-mode .prog-wrap,
+body.dark-mode .modal-prog-wrap,
+body.dark-mode .card-img,
+body.dark-mode .empty-card-img,
+body.dark-mode .pm-photo-box {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+body.dark-mode .prog-label,
+body.dark-mode .product-name {
+  color: #e2e8f0;
+}
+
+body.dark-mode .notif-tab {
+  color: #64748b;
+}
+
+body.dark-mode .notif-tab.active {
+  color: #38bdf8;
+  border-bottom-color: #38bdf8;
+}
+
+body.dark-mode .notif-item:hover {
+  background: #1e293b;
+}
+
+body.dark-mode .notif-avatar {
+  background: #334155;
+  color: #f1f5f9;
+}
+
+/* Form Buttons */
+body.dark-mode .pm-submit,
+body.dark-mode .setting-btn,
+body.dark-mode .pm-small-btn {
+  background: #38bdf8;
+  color: #0f172a;
+  border: none;
+}
+
+body.dark-mode .pm-submit:hover,
+body.dark-mode .setting-btn:hover {
+  background: #7dd3fc;
+}
+
+body.dark-mode .pm-cancel,
+body.dark-mode .modal-btn {
+  background: #334155;
+  color: #f1f5f9;
+}
+
+body.dark-mode .pm-cancel:hover,
+body.dark-mode .modal-btn:hover {
+  background: #475569;
+}
+
+body.dark-mode .setting-row {
+  border-color: #24324d;
+}
+
+body.dark-mode .setting-desc {
+  color: #64748b;
+}
+
+/* Elegant Dynamic Themes for Menu Blocks (`home.css`) */
+body.dark-mode .card-category {
+  background: #2e1a47;
+  border: 1px solid #4c2875;
+}
+
+body.dark-mode .card-category .icon-wrap {
+  background: #4c2875;
+}
+
+body.dark-mode .card-category .label,
+body.dark-mode .card-category .arrows i {
+  color: #e9d5ff;
+}
+
+body.dark-mode .card-category .sublabel {
+  color: #a78bfa;
+}
+
+body.dark-mode .card-storage {
+  background: #3a2a00;
+  border: 1px solid #5c4300;
+}
+
+body.dark-mode .card-storage .icon-wrap {
+  background: #5c4300;
+}
+
+body.dark-mode .card-storage .label,
+body.dark-mode .card-storage .arrows i {
+  color: #fef08a;
+}
+
+body.dark-mode .card-storage .sublabel {
+  color: #facc15;
+}
+
+body.dark-mode .card-user {
+  background: #0c2d4a;
+  border: 1px solid #144975;
+}
+
+body.dark-mode .card-user .icon-wrap {
+  background: #144975;
+}
+
+body.dark-mode .card-user .label,
+body.dark-mode .card-user .arrows i {
+  color: #e0f2fe;
+}
+
+body.dark-mode .card-recommendation {
+  background: #4c1226;
+  border: 1px solid #741b3a;
+}
+
+body.dark-mode .card-recommendation .icon-wrap {
+  background: #741b3a;
+}
+
+body.dark-mode .card-recommendation .label,
+body.dark-mode .card-recommendation .arrows i {
+  color: #ffe4e6;
+}
+
+body.dark-mode .card-recommendation .sublabel {
+  color: #fda4af;
+}
+
+/* ==========================================================================
+   CRITICAL TEXT VISIBILITY PATCH
+   ========================================================================== */
+body.dark-mode .sidebar h3,
+body.dark-mode .empty-sidebar h3,
+body.dark-mode .cat-title,
+body.dark-mode .section-title,
+body.dark-mode .card-name,
+body.dark-mode .product-name {
+  color: #ffffff !important;
+  /* Crisp, sharp white text */
+  font-weight: 700 !important;
+  /* Extra punchy weight */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  /* Subtle shadow so it stands out */
+}
+
+/* Category items under the titles */
+body.dark-mode .cat-item {
+  color: #cbd5e1 !important;
+  /* Bright silver for clear readability */
+  font-weight: 500 !important;
+}
+
+/* Make sure the category border line doesn't swallow the title */
+body.dark-mode .cat-title {
+  border-bottom: 2px solid #475569 !important;
+  /* Steel gray underline */
+}
+
+/* ==========================================================================
+   USER SETTING LABELS & TEXT PATCH
+   ========================================================================== */
+body.dark-mode .setting-name {
+  color: #ffffff !important;
+  /* Crisp, sharp white for the main setting title */
+  font-weight: 600 !important;
+}
+
+body.dark-mode .setting-desc {
+  color: #94a3b8 !important;
+  /* Softer silver-blue gray so descriptions are highly readable but secondary */
+}
+
+body.dark-mode .setting-label {
+  color: #cbd5e1 !important;
+  /* High-contrast silver for form field labels (e.g., "Username", "Email") */
+  font-weight: 500 !important;
+}
+
+/* Bonus: Fix the Toggle Switches on the Settings Page so they look incredible */
+body.dark-mode .slider {
+  background: #334155 !important;
+  /* Dark track when off */
+}
+
+body.dark-mode .switch input:checked+.slider {
+  background: #38bdf8 !important;
+  /* Premium glowing blue track when turned ON */
+}
+
+body.dark-mode .slider::before {
+  background: #ffffff !important;
+  /* Pure white circular knob */
+}
+
+@media (max-width: 600px) {
+  .settings-card {
+    padding: 18px;
+  }
+
+  .setting-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .switch {
+    align-self: flex-end;
+  }
+
+  .section-title {
+    font-size: 18px;
+  }
+}
+
+/* ==========================================================================
+   NOTIFICATION LIST CLARITY PATCH
+   ========================================================================== */
+body.dark-mode .notif-header h3 {
+  color: #ffffff !important;
+  /* Crisp white for the panel header title */
+}
+
+body.dark-mode .notif-mark-read {
+  color: #38bdf8 !important;
+  /* Bright neon blue for the interactive "Mark as read" button */
+  font-weight: 500 !important;
+}
+
+body.dark-mode .notif-body p {
+  color: #e2e8f0 !important;
+  /* High-contrast soft white for the main notification text message */
+}
+
+body.dark-mode .notif-time {
+  color: #94a3b8 !important;
+  /* Clean slate-silver for the timestamps (e.g., "5m ago") */
+}
+
+/* Status Avatars (Warnings and OK states) */
+body.dark-mode .notif-avatar {
+  background: #334155 !important;
+  /* Dark slate circle for standard item avatars */
+  color: #ffffff !important;
+  /* Clear white text initials */
+}
+
+body.dark-mode .notif-avatar.warn {
+  background: #452b00 !important;
+  /* Rich deep amber container for warning indicators */
+  color: #fbbf24 !important;
+  /* Vibrant yellow warning text/icons */
+}
+
+body.dark-mode .notif-avatar.ok {
+  background: #064e3b !important;
+  /* Rich deep emerald container for success states */
+  color: #34d399 !important;
+  /* Vibrant mint-green confirmation text/icons */
+}
+
+/* Border lines separating notification items */
+body.dark-mode .notif-header,
+body.dark-mode .notif-tabs,
+body.dark-mode .notif-item {
+  border-bottom: 1px solid #24324d !important;
+  /* Replaces harsh light lines with crisp dark dividers */
+}
+
+/* Empty State Notifications */
+body.dark-mode .notif-empty i,
+body.dark-mode .notif-empty p {
+  color: #e2e8f0 !important;
+  /* Brightens text and icons if there are zero notifications */
+}
+
+body.dark-mode .notif-empty span {
+  color: #94a3b8 !important;
+  /* Silver-gray sub-text for empty panel messages */
+}
+
+/* ==========================================================================
+   NOTIFICATION DROPDOWN FIX (Add to bottom of storage.css & user_setting.css)
+   ========================================================================== */
+.notif-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid #F2F3F5;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.notif-item:hover {
+  background: #F2F3F5;
+}
+
+.notif-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #E4E6EB;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  font-size: 13px;
+  color: #444;
+}
+
+.notif-avatar.warn {
+  background: #FFF4E5;
+  color: #B36B00;
+}
+
+.notif-avatar.ok {
+  background: #E6F4EA;
+  color: #1E7B34;
+}
+
+.notif-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.notif-body p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #222;
+  word-break: break-word;
+}
+
+.notif-time {
+  font-size: 11px;
+  color: #888;
+  margin-top: 2px;
+}
+
+.notif-unread-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1877F2;
+  flex-shrink: 0;
+  margin-top: 6px;
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home</title>
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <script src="/js/home.js" type="module"></script>
+  <script src="/js/notification.js" type="module"></script>
+  <script src="/js/theme.js" defer></script>
+
+</head>
+
+<body>
+
+  <div class="page">
+    <div class="topbar-notif" id="topbar-notif">
+      <i class="ti ti-bell"></i>
+      <span class="notif-dot"></span>
+    </div>
+
+    <div class="notif-panel" id="notif-panel">
+      <div class="notif-header">
+        <h3>Notifications</h3>
+        <span class="notif-mark-read">Mark all as read</span>
+      </div>
+      <div class="notif-tabs">
+        <span class="notif-tab active">All</span>
+        <span class="notif-tab">Unread</span>
+      </div>
+      <div class="notif-list" id="notif-list">
+        <div class="notif-empty">
+          <i class="ti ti-bell-off"></i>
+          <p>No notifications yet</p>
+          <span>You'll see updates about your storage and categories here</span>
+        </div>
+      </div>
+    </div>
+    <!-- Left: search + cart -->
+    <div class="left">
+      <div class="search-bar">
+        <i class="ti ti-search"></i>
+        <input type="text" placeholder="Search" />
+      </div>
+      <div class="cart-area">
+        <!-- <svg class="cart-svg" viewBox="0 0 210 200" xmlns="http://www.w3.org/2000/svg"> -->
+        <img src="/img/shopping cart.png" alt="shopping cart" class="cart-img"> <!-- Cart body -->
+
+      </div>
+    </div>
+
+    <!-- Right: menu cards -->
+    <div class="right">
+      <div class="menu-card card-category">
+        <div class="icon-wrap">
+          <i class="ti ti-category"></i>
+        </div>
+        <div>
+          <a class="label" href="category.html">Category</a>
+          <div class="sublabel">List, Add, Delete</div>
+        </div>
+        <div class="arrows">
+          <i class="ti ti-chevron-up"></i>
+          <i class="ti ti-chevron-down"></i>
+        </div>
+      </div>
+
+      <div class="menu-card card-storage">
+        <div class="icon-wrap">
+          <i class="ti ti-database"></i>
+        </div>
+        <div>
+          <a class="label" href="storage.html">Storage</a>
+          <div class="sublabel">Low Storage</div>
+        </div>
+        <div class="arrows">
+          <i class="ti ti-chevron-up"></i>
+          <i class="ti ti-chevron-down"></i>
+        </div>
+      </div>
+
+
+
+      <div class="menu-card card-user">
+        <div class="icon-wrap">
+          <i class="ti ti-users"></i>
+        </div>
+        <div>
+          <div class="label">User Setting</div>
+          <div class="sublabel">Manage Profile</div>
+        </div>
+        <div class="arrows">
+          <i class="ti ti-chevron-up"></i>
+          <i class="ti ti-chevron-down"></i>
+        </div>
+      </div>
+
+      <div class="menu-card card-recommendation">
+        <div class="icon-wrap">
+          <i class="ti ti-tag"></i>
+        </div>
+        <div>
+          <div class="label" href="recommend.html">Recommend Items</div>
+          <div class="sublabel">Best price</div>
+        </div>
+        <div class="arrows">
+          <i class="ti ti-chevron-up"></i>
+          <i class="ti ti-chevron-down"></i>
+        </div>
+
+
+      </div>
+    </div>
+</body>
+
+</html>

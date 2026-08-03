@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Storage</title>
+  <link rel="stylesheet" href="/css/storage.css">
+  <script src="/js/notification.js" type="module"></script>
+  <script src="/js/theme.js" defer></script>
+
+</head>
+
+<body class="dark-mode">
+
+  <div class="navbar">
+    <a class="back" href="home.html">◀ Home</a>
+    <div class="nav-right">
+      <div class="nav">
+        <a class="nav-text" href="category.html">category</a>
+        <a class="nav-text" href="storage.html">storage</a>
+        <a class="nav-text" href="user_setting.html">user setting</a>
+        <a class="nav-text" href="recommend.html">recommend</a>
+
+      </div>
+    </div>
+    <a class="nav-href" href="#">All Items</a>
+    <a class="nav-href" href="#">Filter</a>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search">
+    </div>
+    <div class="notif-wrap">
+      <div class="topbar-notif" id="topbar-notif">
+        <svg class="notif-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8a6 6 0 0 0-12 0c0 6.5-2.5 8-2.5 8h17s-2.5-1.5-2.5-8" />
+          <path d="M13.5 21a1.8 1.8 0 0 1-3 0" />
+        </svg>
+        <span class="notif-dot" id="notif-bell-dot"></span>
+      </div>
+
+      <div class="notif-panel" id="notif-panel">
+        <div class="notif-header">
+          <h3>Notifications</h3>
+          <span class="notif-mark-read">Mark all as read</span>
+        </div>
+
+        <div class="notif-tabs">
+          <span class="notif-tab active">All</span>
+          <span class="notif-tab">Unread</span>
+        </div>
+
+        <div class="notif-list" id="notif-list">
+          <div class="notif-empty">
+            <p>No notifications yet</p>
+            <span>You’ll see updates here</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <div class="content">
+    <div id="storage-empty">
+      <p>No products yet. Add some on the Category page to see them here.</p>
+    </div>
+    <div class="gauges" id="gauges"></div>
+    <div class="products" id="products"></div>
+  </div>
+
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-name" id="modal-name">product name</div>
+
+      <div class="modal-img" id="modal-img">
+        <span id="modal-img-emoji"></span>
+        <img id="modal-img-photo" alt="" style="display:none" />
+        <div class="modal-img-hint" id="modal-img-hint">tap to add photo</div>
+      </div>
+      <input type="file" id="modal-img-input" accept="image/*" style="display:none" />
+
+      <div class="modal-progress">
+        <div class="prog-wrap modal-prog-wrap">
+          <div class="prog-fill" id="modal-prog-fill"></div>
+        </div>
+        <span class="modal-pct" id="modal-pct">0%</span>
+      </div>
+
+      <div class="modal-stats">
+        <div class="modal-stat-row">
+          <span class="modal-fraction" id="modal-fraction">0/0</span>
+          <span class="modal-rate" id="modal-rate">0g/day</span>
+        </div>
+        <div class="modal-stat-row">
+          <span class="modal-stat-value" id="modal-spent">0</span>
+          <span class="modal-stat-label">spent</span>
+        </div>
+        <div class="modal-stat-row">
+          <span class="modal-stat-value" id="modal-left">0</span>
+          <span class="modal-stat-label">left</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="modal-btn" id="modal-confirm">confirm</button>
+        <button class="modal-btn" id="modal-refresh"><span class="modal-btn-icon">↻</span> refresh</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/storage.js"></script>
+
+</body>
+
+</html>
